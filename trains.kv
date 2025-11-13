@@ -1,0 +1,357 @@
+<MyScreenManager>:
+    MyWindow:
+        name: "login"
+    regi:
+        name:  "Registration"
+
+    user:
+        name: "user"
+
+    Trip:
+        name: "trip"
+
+
+<MyWindow>:
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 10
+        padding: 20
+        canvas.before:
+            Color:
+                rgba: 0.9, 0.9, 0.9, 1  # Светлый фон
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            orientation: 'vertical'
+
+
+            Label:
+                text: "Добро пожаловать!"
+                font_size: 24
+                size_hint_y: None
+                height: 40
+                halign: 'center'
+                valign: 'middle'
+                text_size: self.size
+                color: 0,0,0,1.0
+
+            Label:
+                text: "Введите свои данные для входа"
+                font_size: 16
+                size_hint_y: None
+                height: 30
+                halign: 'center'
+                valign: 'middle'
+                text_size: self.size
+                color: 0,0,0,1.0
+
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: 10
+
+            TextInput:
+                id: username
+                multiline: False
+                hint_text: "Имя пользователя"
+                size_hint_y: None
+                height: 45
+                font_size: 16
+
+            TextInput:
+                id: password
+                multiline: False
+                password: True
+                hint_text: "Пароль"
+                size_hint_y: None
+                height: 45
+                font_size: 16
+
+        BoxLayout:
+            size_hint_y: None
+            height: 20
+
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: 10
+
+            Button:
+                text: "Вход"
+                size_hint_y: None
+                height: 50
+                font_size: 16
+                background_color: (0.2, 0.6, 0.8, 1) # Светло-синий
+                color: (1, 1, 1, 1)  # Белый текст
+                on_release:
+                    root.opuser(username.text, password.text)
+
+            Button:
+                text: "Регистрация"
+                size_hint_y: None
+                height: 50
+                font_size: 16
+                background_color: (0.2, 0.8, 0.4, 1) # Светло-зеленый
+                color: (1, 1, 1, 1)  # Белый текст
+                on_release:
+                    root.registr()
+
+        Widget: # Пустой виджет для отступа
+            size_hint_y: None
+            height: 20
+
+<regi>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 50
+        spacing: 20
+        canvas.before:
+            Color:
+                rgba: 0.9, 0.9, 0.9, 1  # Светлый фон
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "Регистрация"
+            size_hint_y: None
+            height: 80
+            font_size: 24
+            color: 0, 0, 0, 1  # Черный цвет текста
+            bold: True
+            halign: 'center'
+            valign: 'top'
+            text_size: self.size
+
+        TextInput:
+            hint_text: "Имя"
+            multiline: False
+            id: name
+            size_hint_y: None
+            height: 40
+            background_color: 1, 1, 1, 1
+            foreground_color: 0, 0, 0, 1
+            padding: [10, 10]
+
+        TextInput:
+            hint_text: "Фамилия"
+            multiline: False
+            id: fam
+            size_hint_y: None
+            height: 40
+            background_color: 1, 1, 1, 1
+            foreground_color: 0, 0, 0, 1
+            padding: [10, 10]
+
+        TextInput:
+            hint_text: "Отчество"
+            multiline: False
+            id: otc
+            size_hint_y: None
+            height: 40
+            background_color: 1, 1, 1, 1
+            foreground_color: 0, 0, 0, 1
+            padding: [10, 10]
+
+        TextInput:
+            hint_text: "Логин"
+            multiline: False
+            id: login
+            size_hint_y: None
+            height: 40
+            background_color: 1, 1, 1, 1
+            foreground_color: 0, 0, 0, 1
+            padding: [10, 10]
+
+        TextInput:
+            hint_text: "Электронная почта"
+            multiline: False
+            id: email
+            size_hint_y: None
+            height: 40
+            background_color: 1, 1, 1, 1
+            foreground_color: 0, 0, 0, 1
+            padding: [10, 10]
+
+        TextInput:
+            hint_text: "Пароль"
+            multiline: False
+            password: True
+            id: pass1
+            size_hint_y: None
+            height: 40
+            background_color: 1, 1, 1, 1
+            foreground_color: 0, 0, 0, 1
+            padding: [10, 10]
+
+        TextInput:
+            hint_text: "Повторите пароль"
+            multiline: False
+            password: True
+            id: pass2
+            size_hint_y: None
+            height: 40
+            background_color: 1, 1, 1, 1
+            foreground_color: 0, 0, 0, 1
+            padding: [10, 10]
+
+        Button:
+            text: "Зарегистрироваться"
+            size_hint_y: None
+            height: 50
+            background_color: 0.2, 0.6, 0.8, 1  # Цвет кнопки
+            color: 1, 1, 1, 1  # Белый текст
+            bold: True
+            font_size: 16
+            on_release:
+                root.regis(name.text,
+                fam.text, otc.text,
+                login.text,
+                email.text,
+                pass1.text,
+                pass2.text)
+
+        Button:
+            text: "Назад"
+            size_hint_y: None
+            height: 50
+            background_color: 0.2, 0.6, 0.8, 1  # Цвет кнопки
+            color: 1, 1, 1, 1  # Белый текст
+            bold: True
+            font_size: 16
+            on_release: root.exit()
+
+<user>:
+    orientation: 'vertical'
+    padding: 10
+    spacing: 10
+
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 10
+
+        Label:
+            id:label1
+            text: 'Доступные рейсы'
+
+        ScrollView:
+            size_hint_y: 0.6
+            Label:
+                id: trip_list
+                text: ''
+                size_hint_y: None
+                height: self.texture_size[1] + dp(10)
+                font_size: 16
+                on_touch_down: app.open_trip(self.text)
+
+        BoxLayout:
+            size_hint_y: None
+            height: '50dp'
+
+            TextInput:
+                id: input1
+                hint_text: 'Откуда'
+                multiline: False
+
+        BoxLayout:
+            size_hint_y: None
+            height: '50dp'
+
+            TextInput:
+                id: input2
+                hint_text: 'Куда'
+                multiline: False
+
+        BoxLayout:
+            size_hint_y: None
+            height: '50dp'
+
+            TextInput:
+                id: input3
+                hint_text: 'Дата'
+                multiline: False
+
+        Button:
+            text: "Найти рейсы"
+            size_hint_y: None
+            height: 50
+            background_color: 0.2, 0.6, 0.8, 1  # Цвет кнопки
+            color: 1, 1, 1, 1  # Белый текст
+            bold: True
+            font_size: 16
+            on_release: root.show_bilet(input1.text, input2.text, input3.text)
+
+
+        Button:
+            text: "Назад"
+            size_hint_y: None
+            height: 50
+            background_color: 0.2, 0.6, 0.8, 1  # Цвет кнопки
+            color: 1, 1, 1, 1  # Белый текст
+            bold: True
+            font_size: 16
+            on_release: root.exit()
+
+<Trip>:
+    orientation: 'vertical'
+    padding: 10
+    spacing: 10
+    canvas.before:
+        Color:
+            rgba: 0.9, 0.9, 0.9, 1  # Светлый фон
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 10
+        Label:
+            text: ''
+            id:label_1
+            font_size: 18
+            size_hint_y: None
+            height: 80_
+            halign: 'center'
+            valign: 'middle'
+            text_size: self.size
+            color: 0,0,0,1.0
+
+        Label:
+            text: 'Выберите место'
+            color: 0,0,0,1.0
+
+        ScrollView:
+            size_hint_y: 0.6
+            Label:
+                id: place_list
+                text: ''
+                size_hint_y: None
+                height: self.texture_size[1] + dp(10)
+                font_size: 16
+
+        TextInput:
+            id:input1
+            hint_text: 'Подтвердите пароль'
+            multiline: False
+
+        Button:
+            text: "Забронировать"
+            size_hint_y: None
+            height: 50
+            background_color: 0.2, 0.6, 0.8, 1  # Цвет кнопки
+            color: 1, 1, 1, 1  # Белый текст
+            bold: True
+            font_size: 16
+            on_release: root.exit()
+
+        Button:
+            text: "Назад"
+            size_hint_y: None
+            height: 50
+            background_color: 0.2, 0.6, 0.8, 1  # Цвет кнопки
+            color: 1, 1, 1, 1  # Белый текст
+            bold: True
+            font_size: 16
+            on_release: root.exit()
